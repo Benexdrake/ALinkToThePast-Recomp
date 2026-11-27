@@ -1,0 +1,26 @@
+# ROM identity for A Link to the Past — the single source of truth.
+#
+# Read by three consumers, so a revision change is made once, here:
+#   - the build   (CMake generates snesrecomp_rom_identity.h from this file)
+#   - tools/regen.sh
+#   - .github/workflows/release.yml
+#
+# Format is `key = value`, one per line; `#` starts a comment. Values may be
+# quoted. Leaving a digest empty means the build cannot verify a ROM it is
+# handed — it will say so rather than accept it.
+
+display_name    = A Link to the Past
+rom_file        = Legend of Zelda, The - A Link to the Past (Germany).sfc
+# Every digest of the bare image (copier header stripped), so the Retro
+# catalog can take a submission's identity from this file rather than ask
+# the submitter to hash the ROM again. The build verifies on crc32/sha256.
+expected_crc32  = 6a6c2091
+expected_md5    = 9bcd78c38f4d999087718881703b3e9b
+expected_sha1   = 2e62494967fb0afdf5da1635607f9641df7c6559
+expected_sha256 = 030ff80d0087bca440094cd914c03da0aa199dc6edb9adfb43f1267e99fde45f
+rom_size        = 1048576
+mapping         = lorom
+region          = DEU
+# What a mod package's [[target]] game_id must name to apply to this title
+# (snesrecomp/docs/MOD_PACKAGES.md). Stable across revisions on purpose.
+game_id         = alinktothepast-deu

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "A Link to the Past",
+  "system": "SNES",
+  "type": "recomp",
+  "toolchain": "snesrecomp",
+  "status": "exploring",
+  "project": "ALinkToThePastSNESRecomp",
+  "original": {
+    "region": "DEU",
+    "sha1": "2e62494967fb0afdf5da1635607f9641df7c6559"
+  }
+}
