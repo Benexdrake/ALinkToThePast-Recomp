@@ -27,6 +27,7 @@
 
 #include "host_main.h"
 #include "game_rtl.h"
+#include "alttp_widescreen.h"
 #include "snesrecomp_rom_identity.h"  /* generated from rom_identity.txt */
 
 #ifndef __ANDROID__
@@ -42,6 +43,28 @@
 #define SNES_GAME_VERSION "dev"
 #endif
 
+/* 16:9 as a mod (src/alttp_widescreen.c): 398 columns when active, else 256. */
+static void AlttpPrepareFrame(int dw, int dh, int *fw, int *fh)
+{
+    (void)dw; (void)dh;
+    *fw = AlttpWsFrameWidth();
+    *fh = 224;
+}
+
+static int AlttpWindowBaseWidth(int frame_w)
+{
+    return frame_w;
+}
+
+/* The 398x224 frame is square-pixel 16:9; the default CRT pixel aspect (7:6) stretched it to ~2.07:1 with bars. */
+static void AlttpViewport(int fw, int fh, int dw, int dh, SnesDisplayViewport *v)
+{
+    double a = (fw == kAlttpWsFrameWidth) ? (double)fw / fh : (double)fw * 7.0 / 6.0 / fh;
+    int w = dw, h = (int)(dw / a + 0.5);
+    if (h > dh) { h = dh; w = (int)(dh * a + 0.5); }
+    v->x = (dw - w) / 2; v->y = (dh - h) / 2; v->width = w; v->height = h;
+}
+
 static const SnesDesktopHostGame kGameHost = {
     .display_name        = "A Link to the Past",
     .window_title        = "A Link to the Past",
@@ -53,6 +76,11 @@ static const SnesDesktopHostGame kGameHost = {
     .build_version       = SNES_GAME_VERSION,
     .game_info           = &kGameInfo,
     .num_players         = 1,
+    .widescreen_supported = 1,
+    .native_widescreen   = 1,
+    .prepare_frame       = &AlttpPrepareFrame,
+    .window_base_width   = &AlttpWindowBaseWidth,
+    .compute_viewport    = &AlttpViewport,
     /* Battery-backed SRAM shows the launcher's SAVES panel. Leave NULL for a
      * title without one. The path is exe-relative. */
     .sram_path           = "saves/save.srm",

@@ -41,6 +41,11 @@ add_executable(ALinkToThePastSNESRecomp
     src/main.c
     src/host_contract.c
     src/game_rtl.c
+    src/alttp_widescreen.c
+    src/alttp_cheats.c
+    src/alttp_itemswitch.c
+    src/alttp_minimap.c
+    src/alttp_ui.c
     src/gen_stubs.c
 )
 

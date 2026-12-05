@@ -1,0 +1,24 @@
+format_version = 1
+id = "alttp.cheats"
+version = "1.0.0"
+name = "A Link to the Past Cheats"
+author = "RecompDev"
+description = "Cheat helpers for testing: press F9 in game to receive every item, full ammo, rupees and magic."
+license = "MIT"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "alinktothepast-deu"
+rom_sha256 = "030ff80d0087bca440094cd914c03da0aa199dc6edb9adfb43f1267e99fde45f"
+
+[[feature]]
+id = "all_items"
+name = "All items (F9)"
+description = "Press F9 during gameplay to own every inventory item. Changes the save state, so use it for testing only."
+group = "Cheats"
+default_enabled = true
+
+[[plugin]]
+feature = "all_items"
+id = "alttp.cheats"

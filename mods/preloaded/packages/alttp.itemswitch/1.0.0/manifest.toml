@@ -1,0 +1,24 @@
+format_version = 1
+id = "alttp.itemswitch"
+version = "1.0.0"
+name = "A Link to the Past Item Switch"
+author = "RecompDev"
+description = "L and R cycle the selected Y item through the items you own, without opening the menu."
+license = "MIT"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "alinktothepast-deu"
+rom_sha256 = "030ff80d0087bca440094cd914c03da0aa199dc6edb9adfb43f1267e99fde45f"
+
+[[feature]]
+id = "item_switch"
+name = "Item switch (L/R)"
+description = "L and R cycle the selected Y item through the items you own. Changes game state (selected item)."
+group = "Gameplay"
+default_enabled = true
+
+[[plugin]]
+feature = "item_switch"
+id = "alttp.itemswitch"
